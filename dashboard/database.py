@@ -58,6 +58,7 @@ class Employee(Base):
     attrition_risk_score = Column(Float, default=0.0)
     success_rate = Column(Float, default=100.0)
     joined_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    onboarding_completed = Column(Boolean, default=False)
 
     # Relationships
     skills = relationship("EmployeeSkill", back_populates="employee", cascade="all, delete-orphan")
@@ -85,6 +86,7 @@ class EmployeeSkill(Base):
     skill_id = Column(Integer, ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True)
     proficiency_level = Column(Integer)
     is_upskilling_target = Column(Boolean, default=False)
+    years_of_experience = Column(Integer, default=0)
 
     __table_args__ = (
         CheckConstraint("proficiency_level BETWEEN 1 AND 5", name="ck_proficiency_range"),

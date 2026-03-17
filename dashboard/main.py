@@ -27,12 +27,17 @@ if not api_key:
 app = FastAPI()
 client = Groq(api_key=api_key)
 
+from api.routes import resume, analysis
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(resume.router, prefix="/resume", tags=["Resume"])
+app.include_router(analysis.router, prefix="/analysis", tags=["Analysis"])
 
 
 # ── Static File Serving ─────────────────────────────────
@@ -63,6 +68,17 @@ class ProjectRequest(BaseModel):
 class AssignRequest(BaseModel):
     employee_id: str
     role_on_project: str
+
+class SkillEntry(BaseModel):
+    skill_name: str
+    proficiency_level: int
+    years_of_experience: int = 0
+
+class BulkSkillsRequest(BaseModel):
+    skills: List[SkillEntry]
+
+class PasswordUpdateRequest(BaseModel):
+    new_password: str
 
 
 # ═══════════════════════════════════════════════════════
@@ -112,6 +128,7 @@ async def login(req: LoginRequest, db: Session = Depends(get_db)):
         "email": emp.email,
         "role": emp.role,
         "current_job_title": emp.current_job_title,
+        "onboarding_completed": emp.onboarding_completed,
     }
 
 
@@ -432,6 +449,141 @@ async def admin_assign_employee(project_id: int, req: AssignRequest, db: Session
 @app.get("/projects")
 async def list_projects(db: Session = Depends(get_db)):
     return db.query(Project).order_by(Project.id.desc()).all()
+
+
+# ═══════════════════════════════════════════════════════
+#  ONBOARDING ENDPOINTS
+# ═══════════════════════════════════════════════════════
+
+@app.get("/skills")
+async def get_all_skills(db: Session = Depends(get_db)):
+    """Return all skills. If table is empty, seed from skill_list.json."""
+    skills = db.query(Skill).order_by(Skill.skill_name).all()
+    if not skills:
+        data_path = os.path.join(os.path.dirname(__file__), "data", "skill_list.json")
+        if os.path.exists(data_path):
+            with open(data_path) as f:
+                roles_data = json.load(f)
+            seen = set()
+            for item in roles_data:
+                if not isinstance(item, dict):
+                    continue
+                category = item.get("industry", "General")
+                for sk in item.get("skills", []):
+                    if not isinstance(sk, str):
+                        continue
+                    sk_clean = sk.strip()
+                    sk_lower = sk_clean.lower()
+                    if sk_lower in seen or not sk_clean:
+                        continue
+                    seen.add(sk_lower)
+                    db.add(Skill(skill_name=sk_clean, category=category))
+            db.commit()
+            skills = db.query(Skill).order_by(Skill.skill_name).all()
+    return [
+        {"id": s.id, "skill_name": s.skill_name, "category": s.category}
+        for s in skills
+    ]
+
+
+@app.post("/employee/{employee_id}/skills/bulk")
+async def save_employee_skills(
+    employee_id: str, req: BulkSkillsRequest, db: Session = Depends(get_db)
+):
+    """Save multiple skills for an employee (upsert)."""
+    try:
+        emp_uuid = uuid_module.UUID(employee_id)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid employee ID format")
+
+    emp = db.query(Employee).filter(Employee.id == emp_uuid).first()
+    if not emp:
+        raise HTTPException(status_code=404, detail="Employee not found")
+
+    saved = []
+    for entry in req.skills:
+        skill = db.query(Skill).filter(
+            func.lower(Skill.skill_name) == entry.skill_name.lower().strip()
+        ).first()
+        if not skill:
+            skill = Skill(skill_name=entry.skill_name.strip(), category="General")
+            db.add(skill)
+            db.flush()
+
+        existing = db.query(EmployeeSkill).filter(
+            EmployeeSkill.employee_id == emp_uuid,
+            EmployeeSkill.skill_id == skill.id,
+        ).first()
+
+        proficiency = max(1, min(5, entry.proficiency_level))
+
+        if existing:
+            existing.proficiency_level = proficiency
+            existing.years_of_experience = entry.years_of_experience
+        else:
+            db.add(EmployeeSkill(
+                employee_id=emp_uuid,
+                skill_id=skill.id,
+                proficiency_level=proficiency,
+                years_of_experience=entry.years_of_experience,
+            ))
+
+        saved.append(entry.skill_name)
+
+    db.commit()
+    return {"message": f"Saved {len(saved)} skills", "skills": saved}
+
+
+@app.post("/employee/{employee_id}/update-password")
+async def update_employee_password(
+    employee_id: str, req: PasswordUpdateRequest, db: Session = Depends(get_db)
+):
+    """Update password in Supabase auth.users using pgcrypto."""
+    try:
+        emp_uuid = uuid_module.UUID(employee_id)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid employee ID format")
+
+    if len(req.new_password) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters")
+
+    try:
+        result = db.execute(
+            text(
+                "UPDATE auth.users SET encrypted_password = crypt(:password, gen_salt('bf')) "
+                "WHERE id = :uid"
+            ),
+            {"password": req.new_password, "uid": str(emp_uuid)},
+        )
+        db.commit()
+
+        if result.rowcount == 0:
+            raise HTTPException(status_code=404, detail="User not found in auth system")
+
+        return {"message": "Password updated successfully"}
+    except HTTPException:
+        raise
+    except Exception as e:
+        db.rollback()
+        print(f"Password update error: {e}")
+        raise HTTPException(status_code=500, detail="Failed to update password")
+
+
+@app.post("/employee/{employee_id}/complete-onboarding")
+async def complete_onboarding(employee_id: str, db: Session = Depends(get_db)):
+    """Mark employee onboarding as completed."""
+    try:
+        emp_uuid = uuid_module.UUID(employee_id)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid employee ID format")
+
+    emp = db.query(Employee).filter(Employee.id == emp_uuid).first()
+    if not emp:
+        raise HTTPException(status_code=404, detail="Employee not found")
+
+    emp.onboarding_completed = True
+    db.commit()
+    return {"message": "Onboarding completed"}
 
 
 if __name__ == "__main__":

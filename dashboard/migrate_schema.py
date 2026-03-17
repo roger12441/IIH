@@ -85,6 +85,10 @@ migrations = [
     )
     """,
 
+    # ── Onboarding & skill experience tracking ──
+    "ALTER TABLE employees ADD COLUMN IF NOT EXISTS onboarding_completed BOOLEAN DEFAULT FALSE",
+    "ALTER TABLE employee_skills ADD COLUMN IF NOT EXISTS years_of_experience INTEGER DEFAULT 0",
+
     # ── Ensure role_pathways table exists ──
     """
     CREATE TABLE IF NOT EXISTS role_pathways (

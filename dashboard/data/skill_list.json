@@ -1,0 +1,432 @@
+[
+  {
+    "industry": "IT",
+    "role": {
+      "role": "Software Developer"
+    },
+    "skills": [
+      "Programming languages (Python, Java, JavaScript, C++, etc.)",
+      "Data structures and algorithms",
+      "Database management systems (MySQL, MongoDB, etc.)",
+      "Operating systems (Windows, Linux, etc.)",
+      "Cloud platforms (AWS, Azure, Google Cloud, etc.)",
+      "Agile development methodologies (Scrum, Kanban, etc.)",
+      "Version control systems (Git, SVN, etc.)",
+      "Web development frameworks (React, Angular, Vue.js, etc.)",
+      "Cybersecurity and encryption",
+      "Testing and debugging techniques",
+      "Collaboration and team management tools (Jira, Trello, etc.)"
+    ]
+  },
+  {
+    "industry": "IT",
+    "role": {
+      "role": "Data Scientist"
+    },
+    "skills": [
+      "Python",
+      "R",
+      "SQL",
+      "Machine Learning",
+      "Data Visualization",
+      "Statistics",
+      "Data Mining",
+      "Data Modeling",
+      "Big Data",
+      "NoSQL",
+      "Hadoop",
+      "Spark",
+      "Matlab",
+      "Tableau",
+      "Power BI",
+      "Scikit-learn",
+      "TensorFlow",
+      "Keras",
+      "Deep Learning",
+      "Natural Language Processing",
+      "Cloud Computing"
+    ]
+  },
+  {
+    "industry": "IT",
+    "role": {
+      "role": "Cyber Security Specialist"
+    },
+    "skills": [
+      "Network Security",
+      "Threat Analysis",
+      "Vulnerability Assessment",
+      "Penetration Testing",
+      "Incident Response",
+      "Compliance and Risk Management",
+      "Cloud Security",
+      "Operating System Security",
+      "Firewall Configuration",
+      "Intrusion Detection and Prevention",
+      "Cryptography",
+      "Security Information and Event Management (SIEM)",
+      "Disaster Recovery and Business Continuity Planning",
+      "Security Awareness and Training",
+      "IT Audit and Compliance",
+      "Programming Languages (e.g., Python, C++, Java)",
+      "Scripting Languages (e.g., PowerShell, Bash)",
+      "Familiarity with security frameworks and regulations (e.g., NIST, HIPAA, PCI-DSS)"
+    ]
+  },
+  {
+    "industry": "IT",
+    "role": {
+      "role": "Network Administrator"
+    },
+    "skills": [
+      "Network Architecture",
+      "Network Protocols",
+      "Router Configuration",
+      "Switch Configuration",
+      "Firewall Configuration",
+      "Virtual Private Network (VPN)",
+      "Local Area Network (LAN)",
+      "Wide Area Network (WAN)",
+      "Troubleshooting",
+      "Network Security",
+      "Operating Systems",
+      "Scripting Languages",
+      "Cloud Computing",
+      "Network Monitoring Tools"
+    ]
+  },
+  {
+    "industry": "IT",
+    "role": {
+      "role": "Database Administrator"
+    },
+    "skills": [
+      "Database Design",
+      "Database Development",
+      "Database Administration",
+      "Data Modeling",
+      "Data Warehousing",
+      "SQL",
+      "NoSQL",
+      "Database Security",
+      "Backup and Recovery",
+      "Performance Tuning",
+      "Troubleshooting",
+      "Oracle",
+      "MySQL",
+      "Microsoft SQL Server",
+      "PostgreSQL",
+      "MongoDB",
+      "Database Migration",
+      "Cloud Computing",
+      "AWS",
+      "Azure",
+      "Google Cloud",
+      "IT Service Management"
+    ]
+  },
+  {
+    "industry": "IT",
+    "role": {
+      "role": "IT Project Manager"
+    },
+    "skills": [
+      "Project Planning",
+      "Resource Allocation",
+      "Risk Management",
+      "Budgeting",
+      "Timeline Management",
+      "Team Leadership",
+      "Communication",
+      "Stakeholder Management",
+      "Quality Assurance",
+      "IT Service Management",
+      "Agile Methodologies",
+      "Scrum Master",
+      "Waterfall Methodology",
+      "Hybrid Methodology",
+      "Project Monitoring and Control",
+      "Status Reporting",
+      "Issue Resolution",
+      "Change Management",
+      "Vendor Management",
+      "Cloud Computing",
+      "Cybersecurity",
+      "Data Analytics",
+      "ITIL Framework",
+      "PMP Certification",
+      "Prince2 Certification",
+      "Lean Six Sigma",
+      "DevOps",
+      "Digital Transformation",
+      "Technical Skills",
+      "Business Acumen",
+      "Leadership",
+      "Collaboration",
+      "Problem Solving",
+      "Time Management",
+      "Adaptability"
+    ]
+  },
+  {
+    "industry": "IT",
+    "role": {
+      "role": "Cloud Computing Engineer"
+    },
+    "skills": [
+      "Programming languages",
+      "Data storage and management",
+      "Cloud infrastructure",
+      "Security and compliance",
+      "Networking and connectivity",
+      "Cloud migration and deployment",
+      "Scalability and performance optimization",
+      "Containerization and orchestration",
+      "Cloud-based data analytics and machine learning",
+      "IT service management and automation",
+      "Cloud security and risk management",
+      "Cloud architecture and design",
+      "DevOps and continuous integration",
+      "Scripting and automation",
+      "Operating Systems",
+      "Database management systems",
+      "Cloud provider platforms",
+      "Cloud cost optimization and management"
+    ]
+  },
+  {
+    "industry": "IT",
+    "role": {
+      "role": "Artificial Intelligence Engineer"
+    },
+    "skills": [
+      "Programming Languages",
+      "Machine Learning",
+      "Deep Learning",
+      "Natural Language Processing",
+      "Computer Vision",
+      "Data Preprocessing",
+      "Data Visualization",
+      "Python",
+      "R",
+      "Java",
+      "C++",
+      "SQL",
+      "NoSQL",
+      "Cloud Computing",
+      "Data Mining",
+      "Statistical Modeling",
+      "Neural Networks",
+      "TensorFlow",
+      "Keras",
+      "PyTorch",
+      "Scikit-learn",
+      "Data Science",
+      "Algorithm Design",
+      "Software Development",
+      "Collaboration Tools",
+      "Version Control",
+      "Agile Methodologies",
+      "DevOps"
+    ]
+  },
+  {
+    "industry": "Automobile",
+    "role": {
+      "role": "Automotive Engineer"
+    },
+    "skills": [
+      "Design and Development",
+      "Mechanical Engineering",
+      "Electrical Engineering",
+      "Computer-Aided Design (CAD)",
+      "Computer-Aided Manufacturing (CAM)",
+      "Computer-Aided Engineering (CAE)",
+      "Vehicle Testing and Validation",
+      "Quality Control and Assurance",
+      "Project Management",
+      "Collaboration and Teamwork",
+      "Communication and Interpersonal Skills",
+      "Problem-Solving and Analytical Skills",
+      "Materials Science and Engineering",
+      "Thermal and Fluid Dynamics",
+      "Mechatronics and Robotics",
+      "Electric and Hybrid Vehicles",
+      "Autonomous Vehicles",
+      "Vehicle Safety and Regulatory Compliance"
+    ]
+  },
+  {
+    "industry": "Automobile",
+    "role": {
+      "role": "Quality Control Inspector"
+    },
+    "skills": [
+      "Quality Control Principles",
+      "Automotive Industry Standards",
+      " Inspection Techniques",
+      "Testing and Validation",
+      "Defect Detection and Analysis",
+      "Root Cause Analysis",
+      "Corrective Action Development",
+      "Statistical Process Control",
+      "Automotive Manufacturing Processes",
+      "Materials Science and Engineering",
+      "Mechanical Measurement and Testing",
+      "ISO 9001 and IATF 16949",
+      "Problem-Solving and Troubleshooting",
+      "Communication and Interpersonal Skills",
+      "Data Analysis and Reporting"
+    ]
+  },
+  {
+    "industry": "Automobile",
+    "role": {
+      "role": "Manufacturing Manager"
+    },
+    "skills": [
+      "Leadership",
+      "Supply Chain Management",
+      "Quality Control",
+      "Production Planning",
+      "Inventory Management",
+      "Logistics Management",
+      "Team Management",
+      "Budgeting",
+      "Automotive Manufacturing Processes",
+      "Quality Standards",
+      "Safety Regulations",
+      "Communication",
+      "Problem Solving",
+      "Time Management",
+      "Technical Skills",
+      "Data Analysis",
+      "Automotive Industry Knowledge"
+    ]
+  },
+  {
+    "industry": "Automobile",
+    "role": {
+      "role": "Automotive Technician"
+    },
+    "skills": [
+      "Diagnostic Techniques",
+      "Repair and Maintenance",
+      "Electrical Systems",
+      "Mechanical Systems",
+      "Brake Systems",
+      "Suspension and Steering",
+      "Engine Repair",
+      "Transmission Repair",
+      "Fuel Systems",
+      "Troubleshooting",
+      "Problem-Solving",
+      "Communication",
+      "Time Management",
+      "Attention to Detail",
+      "Physical Stamina",
+      "Hand Tool Operation",
+      "Power Tool Operation",
+      "Computer Literacy",
+      "Automotive Software",
+      "Safety Procedures"
+    ]
+  },
+  {
+    "industry": "Automobile",
+    "role": {
+      "role": "Design Engineer"
+    },
+    "skills": [
+      "CAD Design",
+      "CAE Simulation",
+      "Vehicle Dynamics",
+      "Mechanical Engineering",
+      "Materials Science",
+      "Manufacturing Process",
+      "Automotive Systems",
+      "Electrical Engineering",
+      "Programming Languages",
+      "Problem Solving",
+      "Communication",
+      "Project Management",
+      "Collaboration",
+      "Quality Assurance",
+      "Testing and Validation",
+      "FMEA Analysis",
+      "DFMEA",
+      "ISO 26262"
+    ]
+  },
+  {
+    "industry": "Automobile",
+    "role": {
+      "role": "Supply Chain Manager"
+    },
+    "skills": [
+      "Supply Chain Planning",
+      "Inventory Management",
+      "Logistics Management",
+      "Procurement",
+      "Vendor Management",
+      "Quality Control",
+      "Risk Management",
+      "Data Analysis",
+      "Communication",
+      "Collaboration",
+      "Problem Solving",
+      "Leadership",
+      "Strategic Thinking",
+      "Operational Excellence",
+      "Automotive Industry Knowledge",
+      "Transportation Management",
+      "Warehouse Management",
+      "Distribution Network Optimization",
+      "Forecasting and Demand Planning",
+      "Supplier Development",
+      "Compliance and Regulatory Affairs"
+    ]
+  },
+  {
+    "industry": "Automobile",
+    "role": {
+      "role": "Test Driver"
+    },
+    "skills": [
+      "Defect Reporting",
+      "Test Planning",
+      "Vehicle Inspection",
+      "Driving Skills",
+      "Safety Procedures",
+      "Data Analysis",
+      "Communication",
+      "Problem Solving",
+      "Time Management",
+      "Mechanical Aptitude",
+      "Knowledge of Vehicle Systems",
+      "Familiarity with Testing Tools",
+      "Attention to Detail"
+    ]
+  },
+  {
+    "industry": "Automobile",
+    "role": {
+      "role": "Warranty Claims Administrator"
+    },
+    "skills": [
+      "Communication Skills",
+      "Attention to Detail",
+      "Organizational Skills",
+      "Analytical Skills",
+      "Problem-Solving Skills",
+      "Time Management",
+      "Customer Service Skills",
+      "Basic Computer Skills",
+      "Data Entry Skills",
+      "Automotive Industry Knowledge",
+      "Warranty Procedures Knowledge",
+      "Claims Processing Skills",
+      "Inventory Management Skills"
+    ]
+  }
+]
