@@ -6,18 +6,25 @@
     <title>AI Project Admin - Team Breakdown</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #4f46e5; --bg: #f9fafb; }
+        :root { --primary: #4f46e5; --bg: #f9fafb; --sidebar: #111827; }
         body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; display: flex; }
         
         /* Sidebar */
-        aside { width: 260px; background: #111827; color: white; min-height: 100vh; padding: 2rem; }
+        aside { width: 260px; background: var(--sidebar); color: white; min-height: 100vh; padding: 2rem; display: flex; flex-direction: column; }
+        aside h2 { margin-bottom: 2rem; }
+        .nav-links { list-style: none; padding: 0; margin: 0; flex-grow: 1; }
+        .nav-links li { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; cursor: pointer; transition: background 0.2s; color: #9ca3af; }
+        .nav-links li:hover { background: rgba(255,255,255,0.05); color: white; }
+        .nav-links li.active { background: var(--primary); color: white; }
         
         /* Main Content */
-        main { flex: 1; padding: 3rem; }
+        main { flex: 1; padding: 3rem; overflow-y: auto; height: 100vh; box-sizing: border-box; }
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+        
+        /* Dashboard Styling */
         .input-section { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 2rem; }
-        
-        textarea { width: 100%; padding: 1rem; border: 1px solid #d1d5db; border-radius: 8px; font-family: inherit; margin-bottom: 1rem; resize: vertical; }
-        
+        textarea { width: 100%; padding: 1rem; border: 1px solid #d1d5db; border-radius: 8px; font-family: inherit; margin-bottom: 1rem; resize: vertical; box-sizing: border-box; }
         button { background: var(--primary); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
         button:disabled { background: #9ca3af; }
 
@@ -26,26 +33,57 @@
         .card { background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
         .card h3 { color: var(--primary); margin: 0; font-size: 1.2rem; }
         .tag { background: #eef2ff; color: #4338ca; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; margin-right: 0.5rem; display: inline-block; margin-top: 0.5rem; font-weight: 500; }
-        
         .team-box { background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #f1f5f9; margin-top: auto; }
+
+        /* History Table */
+        .history-table-container { background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: #f3f4f6; padding: 1rem; font-size: 0.875rem; color: #4b5563; font-weight: 600; }
+        td { padding: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.875rem; }
+        tr:hover { background: #f9fafb; }
     </style>
 </head>
 <body>
 
 <aside>
     <h2>AdminPanel</h2>
-    <p style="opacity: 0.6;">AI Team Estimator</p>
+    <ul class="nav-links">
+        <li id="nav-dashboard" class="active" onclick="showPage('dashboard')">Dashboard</li>
+        <li id="nav-history" onclick="showPage('history')">Project History</li>
+    </ul>
+    <p style="opacity: 0.4; font-size: 0.75rem;">AI Team Estimator v1.0</p>
 </aside>
 
 <main>
-    <div class="input-section">
-        <h3>Quick Add Project</h3>
-        <textarea id="descInput" rows="4" placeholder="Describe the project (e.g., 'We need a full-stack e-commerce site with an AI chatbot using React and Node.js')"></textarea>
-        <button id="genBtn" onclick="generateProject()">Generate Project Details</button>
-    </div>
-
-    <div id="projectGrid" class="grid">
+    <section id="dashboard" class="page-section active">
+        <div class="input-section">
+            <h3>Quick Add Project</h3>
+            <textarea id="descInput" rows="4" placeholder="Describe the project (e.g., 'We need a full-stack e-commerce site with an AI chatbot using React and Node.js')"></textarea>
+            <button id="genBtn" onclick="generateProject()">Generate Project Details</button>
         </div>
+
+        <div id="projectGrid" class="grid">
+        </div>
+    </section>
+
+    <section id="history" class="page-section">
+        <h2 style="margin-top: 0;">Project History</h2>
+        <div class="history-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Duration</th>
+                        <th>Summary</th>
+                        <th>Skills</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTable">
+                    <!-- Data rendered here -->
+                </tbody>
+            </table>
+        </div>
+    </section>
 </main>
 
 <script>
@@ -54,11 +92,24 @@
     // Load existing projects on startup
     window.onload = fetchProjects;
 
+    function showPage(pageId) {
+        // Toggle sections
+        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+
+        // Toggle nav links
+        document.querySelectorAll('.nav-links li').forEach(l => l.classList.remove('active'));
+        document.getElementById(`nav-${pageId}`).classList.add('active');
+
+        if (pageId === 'history') fetchProjects();
+    }
+
     async function fetchProjects() {
         try {
             const res = await fetch(`${API_BASE}/projects`);
             const data = await res.json();
             renderGrid(data);
+            renderHistory(data);
         } catch (err) {
             console.error("Failed to fetch projects:", err);
         }
@@ -131,6 +182,23 @@
                 </div>
             `;
         }).join('');
+    }
+
+    function renderHistory(projects) {
+        const tbody = document.getElementById('historyTable');
+        if (projects.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #9ca3af;">No projects found.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = projects.map(p => `
+            <tr>
+                <td style="font-weight: 600; color: var(--primary);">${p.name}</td>
+                <td>${p.duration}</td>
+                <td style="color: #4b5563;">${p.summary}</td>
+                <td>${p.skills.map(s => `<span class="tag" style="margin: 2px;">${s}</span>`).join('')}</td>
+            </tr>
+        `).join('');
     }
 </script>
 

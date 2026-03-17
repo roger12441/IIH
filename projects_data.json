@@ -1,0 +1,16 @@
+[
+    {
+        "name": "E-commerce AI Platform",
+        "summary": "A comprehensive e-commerce solution integrated with AI-driven product recommendations and automated customer support.",
+        "skills": ["Python", "React", "Groq", "FastAPI"],
+        "duration": "3 Months",
+        "team_breakdown": {
+            "frontend_dev": 2,
+            "backend_dev": 2,
+            "ai_engineer": 1,
+            "ui_ux_designer": 1,
+            "qa_tester": 1
+        },
+        "status": "active"
+    }
+]
