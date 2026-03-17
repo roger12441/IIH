@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Project Admin - Team Breakdown</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #4f46e5; --bg: #f9fafb; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; display: flex; }
+        
+        /* Sidebar */
+        aside { width: 260px; background: #111827; color: white; min-height: 100vh; padding: 2rem; }
+        
+        /* Main Content */
+        main { flex: 1; padding: 3rem; }
+        .input-section { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+        
+        textarea { width: 100%; padding: 1rem; border: 1px solid #d1d5db; border-radius: 8px; font-family: inherit; margin-bottom: 1rem; resize: vertical; }
+        
+        button { background: var(--primary); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        button:disabled { background: #9ca3af; }
+
+        /* Project Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+        .card { background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .card h3 { color: var(--primary); margin: 0; font-size: 1.2rem; }
+        .tag { background: #eef2ff; color: #4338ca; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; margin-right: 0.5rem; display: inline-block; margin-top: 0.5rem; font-weight: 500; }
+        
+        .team-box { background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #f1f5f9; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+<aside>
+    <h2>AdminPanel</h2>
+    <p style="opacity: 0.6;">AI Team Estimator</p>
+</aside>
+
+<main>
+    <div class="input-section">
+        <h3>Quick Add Project</h3>
+        <textarea id="descInput" rows="4" placeholder="Describe the project (e.g., 'We need a full-stack e-commerce site with an AI chatbot using React and Node.js')"></textarea>
+        <button id="genBtn" onclick="generateProject()">Generate Project Details</button>
+    </div>
+
+    <div id="projectGrid" class="grid">
+        </div>
+</main>
+
+<script>
+    const API_BASE = "http://localhost:8000";
+
+    // Load existing projects on startup
+    window.onload = fetchProjects;
+
+    async function fetchProjects() {
+        try {
+            const res = await fetch(`${API_BASE}/projects`);
+            const data = await res.json();
+            renderGrid(data);
+        } catch (err) {
+            console.error("Failed to fetch projects:", err);
+        }
+    }
+
+    async function generateProject() {
+        const desc = document.getElementById('descInput').value;
+        const btn = document.getElementById('genBtn');
+        if (!desc) return alert("Please enter a description");
+
+        btn.disabled = true;
+        btn.innerText = "Processing with AI...";
+
+        try {
+            const res = await fetch(`${API_BASE}/generate-project`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ description: desc })
+            });
+            
+            if (res.ok) {
+                document.getElementById('descInput').value = "";
+                await fetchProjects();
+            } else {
+                alert("Server error. Check your API key or backend logs.");
+            }
+        } catch (err) {
+            alert("API Error - Make sure FastAPI server is running");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Generate Project Details";
+        }
+    }
+
+    function renderGrid(projects) {
+        const grid = document.getElementById('projectGrid');
+        if (projects.length === 0) {
+            grid.innerHTML = '<p style="color: #6b7280;">No projects generated yet.</p>';
+            return;
+        }
+
+        grid.innerHTML = projects.map(p => {
+            // Create a list of roles only if they have 1 or more people assigned
+            const team = p.team_breakdown || {};
+            const teamHTML = Object.entries(team)
+                .filter(([role, count]) => count > 0)
+                .map(([role, count]) => `
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-top: 4px;">
+                        <span style="text-transform: capitalize; color: #6b7280;">${role.replace(/_/g, ' ')}:</span>
+                        <span style="font-weight: 600;">x${count}</span>
+                    </div>
+                `).join('');
+
+            return `
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <h3>${p.name}</h3>
+                        <span style="font-size: 0.75rem; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-weight: 600;">${p.duration}</span>
+                    </div>
+                    <p style="color: #4b5563; font-size: 0.85rem; margin: 12px 0;">${p.summary}</p>
+                    
+                    <div style="margin-bottom: 15px;">
+                        ${p.skills.map(skill => `<span class="tag">${skill}</span>`).join('')}
+                    </div>
+
+                    <div class="team-box">
+                        <strong style="font-size: 0.8rem; color: #1f2937; display: block; margin-bottom: 5px;">Estimated Team:</strong>
+                        ${teamHTML || '<span style="font-size: 0.75rem; color: #9ca3af;">No specific roles identified</span>'}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+</script>
+
+</body>
+</html>
